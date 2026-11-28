@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./tokens.css";
+@import "./typography.css";
+@import "./grid-lines.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    scroll-padding-block-start: var(--header-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-gold);
+    color: var(--palette-obsidian-950);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent-gold);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment and IDE metadata
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+*.log
+
+# Local design references and workspace agent caches (not shipped in repo)
+references/
+.agents/
+skills-lock.json

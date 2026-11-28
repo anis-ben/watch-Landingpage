@@ -1,0 +1,103 @@
+.horology-grid-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.horology-container {
+  width: min(100% - (var(--container-pad) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.container-guide-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-border-hairline);
+  pointer-events: none;
+  transition: background-color var(--theme-transition);
+}
+
+.container-guide-rail--left {
+  left: max(var(--container-pad), calc((100% - var(--container-max)) / 2));
+}
+
+.container-guide-rail--right {
+  right: max(var(--container-pad), calc((100% - var(--container-max)) / 2));
+}
+
+.container-guide-horizon {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-border-hairline);
+  pointer-events: none;
+  transition: background-color var(--theme-transition);
+}
+
+.corner-square-mark {
+  position: absolute;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  background-color: var(--color-corner-square);
+  pointer-events: none;
+  transition: background-color var(--theme-transition);
+}
+
+.corner-square-mark--tl {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.corner-square-mark--tr {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.corner-square-mark--bl {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+
+.corner-square-mark--br {
+  right: 0;
+  bottom: 0;
+  transform: translate(50%, 50%);
+}
+
+/* Smoked architectural glass surface with 1px top highlight */
+.glass-panel-horology {
+  background-color: var(--color-bg-glass);
+  border: 1px solid var(--color-border-hairline);
+  border-top-color: var(--color-border-glass-top);
+  box-shadow: var(--color-shadow-panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+.theme-transition-surface {
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-transition-surface,
+  .glass-panel-horology,
+  .container-guide-rail,
+  .container-guide-horizon,
+  .corner-square-mark {
+    transition-duration: 150ms !important;
+  }
+}
